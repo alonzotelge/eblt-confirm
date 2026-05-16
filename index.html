@@ -131,11 +131,6 @@
       text-align: right;
     }
 
-    .detail-value.price {
-      color: var(--primary);
-      font-size: 20px;
-    }
-
     .confirmation-info {
       background: var(--accent-light);
       border-left: 4px solid var(--accent);
@@ -154,13 +149,11 @@
     }
 
     .button-group {
-      display: flex;
-      gap: 12px;
       animation: slideUp 0.6s ease-out 0.4s both;
     }
 
     button {
-      flex: 1;
+      width: 100%;
       padding: 14px 24px;
       border: none;
       border-radius: 8px;
@@ -170,33 +163,18 @@
       transition: all 0.3s ease;
       font-family: 'DM Sans', sans-serif;
       text-transform: none;
-    }
-
-    .btn-confirm {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: white;
       box-shadow: 0 4px 12px rgba(43, 74, 140, 0.25);
     }
 
-    .btn-confirm:hover {
+    button:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(43, 74, 140, 0.35);
     }
 
-    .btn-confirm:active {
+    button:active {
       transform: translateY(0);
-    }
-
-    .btn-cancel {
-      background: white;
-      color: var(--text-primary);
-      border: 2px solid var(--border);
-    }
-
-    .btn-cancel:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--light);
     }
 
     .payment-note {
@@ -295,10 +273,6 @@
         padding: 25px 20px;
       }
 
-      .button-group {
-        flex-direction: column;
-      }
-
       .detail-row {
         flex-direction: column;
         align-items: flex-start;
@@ -343,7 +317,7 @@
             </div>
             <div class="detail-row">
               <span class="detail-label">Precio</span>
-              <span class="detail-value price" id="class-price">-</span>
+              <span class="detail-value" id="class-price">-</span>
             </div>
           </div>
 
@@ -353,11 +327,8 @@
           </div>
 
           <div class="button-group">
-            <button class="btn-confirm" onclick="confirmAndPay()">
-              Confirmar y pagar con Niubiz
-            </button>
-            <button class="btn-cancel" onclick="window.history.back()">
-              Atrás
+            <button onclick="confirmAndPay()">
+              Confirmar y pagar
             </button>
           </div>
 
@@ -368,63 +339,10 @@
 
         <div id="loading-content" class="loading">
           <div class="spinner"></div>
-          <p>Procesando confirmación...</p>
+          <p>Redirigiendo a Niubiz...</p>
         </div>
 
         <div id="success-content" class="success-message">
           <div class="success-icon">✓</div>
           <h2>¡Reserva confirmada!</h2>
-          <p>Tu clase ha sido confirmada. Revisa tu email para los detalles finales.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Leer parámetros de URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const bookingId = urlParams.get('booking_id');
-    const studentName = urlParams.get('name') || 'Alumna';
-    const className = urlParams.get('class') || '-';
-    const classDateTime = urlParams.get('datetime') || '-';
-    const classPrice = urlParams.get('price') || 'S/. 350';
-
-    // Cargar datos cuando carga la página
-    document.addEventListener('DOMContentLoaded', () => {
-      if (!bookingId) {
-        showError('Error: No se encontró el ID de la reserva. Por favor, verifica el enlace.');
-        return;
-      }
-      loadBookingDetails();
-    });
-
-    function loadBookingDetails() {
-      document.getElementById('student-name').textContent = decodeURIComponent(studentName);
-      document.getElementById('class-name').textContent = decodeURIComponent(className);
-      document.getElementById('class-datetime').textContent = decodeURIComponent(classDateTime);
-      document.getElementById('class-price').textContent = decodeURIComponent(classPrice);
-    }
-
-    function confirmAndPay() {
-      document.getElementById('form-content').style.display = 'none';
-      document.getElementById('loading-content').style.display = 'block';
-
-      // Simular procesamiento (en realidad Niubiz maneja esto)
-      setTimeout(() => {
-        // Aquí integrarías con Niubiz
-        // Por ahora, muestra confirmación
-        document.getElementById('loading-content').style.display = 'none';
-        document.getElementById('success-content').style.display = 'block';
-      }, 1500);
-    }
-
-    function showError(message) {
-      const errorDiv = document.getElementById('error-container');
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'error-message show';
-      msgDiv.textContent = message;
-      errorDiv.appendChild(msgDiv);
-    }
-  </script>
-</body>
-</html>
+          <p>Tu clase ha sid
