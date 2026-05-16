@@ -202,22 +202,6 @@
       margin: 0 auto 15px;
     }
 
-    .success-message {
-      display: none;
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    .success-icon {
-      font-size: 60px;
-      margin-bottom: 20px;
-    }
-
-    .success-message h2 {
-      color: var(--success);
-      margin-bottom: 10px;
-    }
-
     .error-message {
       display: none;
       background: #ffebee;
@@ -341,8 +325,73 @@
           <div class="spinner"></div>
           <p>Redirigiendo a Niubiz...</p>
         </div>
+      </div>
+    </div>
+  </div>
 
-        <div id="success-content" class="success-message">
-          <div class="success-icon">✓</div>
-          <h2>¡Reserva confirmada!</h2>
-          <p>Tu clase ha sid
+  <script>
+    // Función para obtener parámetros de URL
+    function getQueryParam(param) {
+      const url = new URL(window.location);
+      return url.searchParams.get(param) || '-';
+    }
+
+    // Obtener todos los parámetros
+    const bookingId = getQueryParam('booking_id');
+    const studentName = getQueryParam('name');
+    const className = getQueryParam('class');
+    const classDateTime = getQueryParam('datetime');
+    const classPrice = getQueryParam('price');
+
+    // Cargar datos cuando carga la página
+    window.addEventListener('load', function() {
+      console.log('Parámetros encontrados:');
+      console.log('bookingId:', bookingId);
+      console.log('studentName:', studentName);
+      console.log('className:', className);
+      console.log('classDateTime:', classDateTime);
+      console.log('classPrice:', classPrice);
+
+      if (bookingId === '-') {
+        showError('Error: No se encontró el ID de la reserva.');
+        return;
+      }
+      loadBookingDetails();
+    });
+
+    function loadBookingDetails() {
+      // Reemplazar guiones con espacios
+      const displayName = decodeURIComponent(studentName).replace(/-/g, ' ');
+      const displayClass = decodeURIComponent(className).replace(/-/g, ' ');
+      const displayDateTime = decodeURIComponent(classDateTime).replace(/-/g, ' ');
+      const displayPrice = decodeURIComponent(classPrice);
+
+      // Actualizar el DOM
+      document.getElementById('student-name').textContent = displayName;
+      document.getElementById('class-name').textContent = displayClass;
+      document.getElementById('class-datetime').textContent = displayDateTime;
+      document.getElementById('class-price').textContent = displayPrice;
+
+      console.log('Datos cargados en la página');
+    }
+
+    function confirmAndPay() {
+      document.getElementById('form-content').style.display = 'none';
+      document.getElementById('loading-content').style.display = 'block';
+
+      // Redirigir a Niubiz
+      setTimeout(() => {
+        window.location.href = 'https://pagolink.niubiz.com.pe/pagoseguro/ESTUDIODEBALLETLUCYTELGE/6478127';
+      }, 1000);
+    }
+
+    function showError(message) {
+      const errorDiv = document.getElementById('error-container');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'error-message show';
+      msgDiv.textContent = message;
+      errorDiv.appendChild(msgDiv);
+    }
+  </script>
+</body>
+</html>
